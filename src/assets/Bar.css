@@ -1,0 +1,13 @@
+.bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100vw;
+  height: 10px;
+  background: transparent;
+}
+.progress {
+  height: 100%;
+  width: 20%;
+  background-color: aqua;
+}
