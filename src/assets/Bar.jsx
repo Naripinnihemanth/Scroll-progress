@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from "react";
 import "./Bar.css";
 function Bar() {
-  const [progress, setProgress] = useState(20);
+  const [progress, setProgress] = useState(0);
 
+  function handleProgress() {
+    const Wheight = window.innerHeight;
+    const Dheight = document.documentElement.scrollHeight;
+    const scrollY = window.scrollY;
+    // console.log(Wheight);
+    // console.log(Dheight);\
+    console.log(scrollY);
+
+    const a = scrollY / (Dheight - Wheight);
+    setProgress(Math.floor(a * 100));
+  }
   useEffect(() => {
-    function handleProgress() {
-      const Wheight = window.innerHeight;
-      const Dheight = document.documentElement.scrollHeight;
-      const scrollY = window.scrollY;
-
-      const a = scrollY / (Dheight - Wheight);
-      setProgress(Math.floor(a * 100));
-    }
     window.addEventListener("scroll", handleProgress);
 
     return () => {
